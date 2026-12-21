@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tingyu Liu (刘廷钰) | Semiconductor Process &amp; Device Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans SC', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Subtle semiconductor wafer-grid background */
+    .wafer-grid {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .dark .wafer-grid {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    }
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Active nav link */
+    .nav-link.active {
+      color: #2563eb;
+      font-weight: 600;
+    }
+    .dark .nav-link.active {
+      color: #60a5fa;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-blue-600 text-white flex items-center justify-center text-xs font-bold tracking-wider shadow-sm">
+          TL
+        </span>
+        <span class="font-semibold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white">
+          <span data-en="Tingyu Liu" data-zh="刘廷钰">Tingyu Liu</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm text-slate-600 dark:text-slate-300">
+        <a href="#about" class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-en="About" data-zh="关于">About</a>
+        <a href="#experience" class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-en="Experience" data-zh="经历">Experience</a>
+        <a href="#publications" class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-en="Publications" data-zh="论文">Publications</a>
+        <a href="#skills" class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-en="Skills" data-zh="技能">Skills</a>
+        <a href="#contact" class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-en="Contact" data-zh="联系">Contact</a>
+      </nav>
+
+      <!-- Controls -->
+      <div class="flex items-center gap-2">
+        <!-- Language Toggle -->
+        <button id="langToggle" type="button" aria-label="Toggle language"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors">
+          中文
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggle" type="button" aria-label="Toggle dark mode"
+          class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0-1.414-1.414M7.05 7.05 5.636 5.636M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="menuBtn" type="button" aria-label="Open menu"
+          class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-2 text-sm">
+      <a href="#about" class="block py-2 text-slate-700 dark:text-slate-200" data-en="About" data-zh="关于">About</a>
+      <a href="#experience" class="block py-2 text-slate-700 dark:text-slate-200" data-en="Experience" data-zh="经历">Experience</a>
+      <a href="#publications" class="block py-2 text-slate-700 dark:text-slate-200" data-en="Publications" data-zh="论文">Publications</a>
+      <a href="#skills" class="block py-2 text-slate-700 dark:text-slate-200" data-en="Skills" data-zh="技能">Skills</a>
+      <a href="#contact" class="block py-2 text-slate-700 dark:text-slate-200" data-en="Contact" data-zh="联系">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero Section -->
+    <section class="relative overflow-hidden wafer-grid border-b border-slate-200/70 dark:border-slate-800/70">
+      <div class="absolute inset-0 bg-gradient-to-b from-white/70 via-slate-50/40 to-slate-50 dark:from-slate-950/70 dark:via-slate-950/40 dark:to-slate-950 pointer-events-none"></div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="max-w-3xl">
+          <!-- Location Badge -->
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300 shadow-sm mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span data-en="Adachi-ku, Tokyo, Japan" data-zh="日本东京都足立区">Adachi-ku, Tokyo, Japan</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+            <span data-en="Tingyu Liu" data-zh="刘廷钰">Tingyu Liu</span>
+            <span class="block sm:inline text-2xl sm:text-3xl lg:text-4xl font-normal text-slate-400 dark:text-slate-500 sm:ml-3" data-en="刘廷钰" data-zh="Tingyu Liu">刘廷钰</span>
+          </h1>
+
+          <p class="mt-4 text-lg sm:text-xl font-medium text-blue-600 dark:text-blue-400"
+             data-en="Semiconductor Process &amp; Device Engineer | M.Eng. Candidate, The University of Tokyo"
+             data-zh="半导体工艺与器件工程师｜东京大学工学硕士在读">
+            Semiconductor Process &amp; Device Engineer | M.Eng. Candidate, The University of Tokyo
+          </p>
+
+          <p class="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed"
+             data-en="Specializing in BEOL-compatible ultra-thin (~3.7–4 nm) HZO ferroelectric memory, ALD thin-film processes, low-thermal-budget annealing, and Python-automated electrical characterization."
+             data-zh="专注于兼容后道工艺（BEOL）的超薄（~3.7–4 nm）HZO 铁电存储器、ALD 薄膜工艺、低热预算退火以及基于 Python 的自动化电学表征。">
+            Specializing in BEOL-compatible ultra-thin (~3.7–4 nm) HZO ferroelectric memory, ALD thin-film processes, low-thermal-budget annealing, and Python-automated electrical characterization.
+          </p>
+
+          <!-- CTAs -->
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#publications"
+               class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-sm font-semibold shadow-sm transition-colors"
+               data-en="View Publications" data-zh="查看学术论文">
+              View Publications
+            </a>
+            <button type="button" onclick="copyEmail()"
+               class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-sm font-semibold shadow-sm transition-colors">
+              <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2Z"/>
+              </svg>
+              <span data-en="Get in Touch" data-zh="复制邮箱联系">Get in Touch</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Highlight Stat Cards -->
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="rounded-2xl border border-amber-200/80 dark:border-amber-500/30 bg-amber-50/70 dark:bg-amber-950/20 p-5 shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400" data-en="Award" data-zh="获奖荣誉">Award</p>
+            <p class="mt-1.5 text-sm sm:text-base font-semibold text-slate-900 dark:text-white" data-en="IEEE NVMTS 2026 Best Poster Award" data-zh="IEEE NVMTS 2026 最佳海报奖">IEEE NVMTS 2026 Best Poster Award</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5" data-en="2nd Place · Tokyo, Japan" data-zh="第 2 名 · 日本东京">2nd Place · Tokyo, Japan</p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400" data-en="Affiliation" data-zh="所属机构">Affiliation</p>
+            <p class="mt-1.5 text-sm sm:text-base font-semibold text-slate-900 dark:text-white" data-en="The University of Tokyo (EEIS)" data-zh="东京大学 电气电子工学系">The University of Tokyo (EEIS)</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5" data-en="Toprasertpong Lab · M.Eng. Candidate" data-zh="Toprasertpong 实验室 · 硕士在读">Toprasertpong Lab · M.Eng. Candidate</p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400" data-en="Research Output" data-zh="学术产出">Research Output</p>
+            <p class="mt-1.5 text-sm sm:text-base font-semibold text-slate-900 dark:text-white" data-en="4 Conference Presentations (2026)" data-zh="4 篇国际与国内会议论文 (2026)">4 Conference Presentations (2026)</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">NVMTS · SNW · JSAP · MRS Fall</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About / Professional Summary -->
+    <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-4">
+          <p class="text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400" data-en="Profile" data-zh="个人简介">Profile</p>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white" data-en="About Me" data-zh="关于我">About Me</h2>
+        </div>
+        <div class="lg:col-span-8 space-y-6">
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-base sm:text-[17px]"
+             data-en="Semiconductor Process &amp; Device Engineer (M.Eng. Candidate, The University of Tokyo) with hands-on cleanroom fabrication experience in ALD/CVD/PVD thin-film deposition, dry/wet etching, and low-thermal-budget process optimization, alongside 1+ year of semiconductor wafer-testing fab IT operations at Ardentec Corporation. Proven track record in experimental design (DOE), root cause analysis (RCA), and Python-automated electrical characterization, recognized with the IEEE NVMTS 2026 Best Poster Award (2nd Place)."
+             data-zh="半导体工艺与器件工程师（东京大学工学硕士在读），具备扎实的洁净室工艺实战经验，涵盖 ALD/CVD/PVD 薄膜沉积、干法/湿法刻蚀与低热预算工艺优化，同时拥有 1 年以上欣铨科技（Ardentec）晶圆测试厂 IT 运维经验。擅长实验设计（DOE）、根本原因分析（RCA）与 Python 自动化电学表征，曾获 IEEE NVMTS 2026 最佳海报奖（第 2 名）。">
+            Semiconductor Process &amp; Device Engineer (M.Eng. Candidate, The University of Tokyo) with hands-on cleanroom fabrication experience in ALD/CVD/PVD thin-film deposition, dry/wet etching, and low-thermal-budget process optimization, alongside 1+ year of semiconductor wafer-testing fab IT operations at Ardentec Corporation. Proven track record in experimental design (DOE), root cause analysis (RCA), and Python-automated electrical characterization, recognized with the IEEE NVMTS 2026 Best Poster Award (2nd Place).
+          </p>
+
+          <!-- Language Badges -->
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 shadow-sm"
+                  data-en="Chinese (Native)" data-zh="中文（母语）">Chinese (Native)</span>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 shadow-sm"
+                  data-en="Japanese (Fluent – Business)" data-zh="日语（流利 · 商务级）">Japanese (Fluent – Business)</span>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 shadow-sm"
+                  data-en="English (Fluent – Academic &amp; Business)" data-zh="英语（流利 · 学术与商务）">English (Fluent – Academic &amp; Business)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Education Timeline -->
+      <div class="mt-16 pt-12 border-t border-slate-200 dark:border-slate-800">
+        <p class="text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400" data-en="Academic Background" data-zh="学术背景">Academic Background</p>
+        <h3 class="mt-2 text-2xl font-bold text-slate-900 dark:text-white mb-8" data-en="Education" data-zh="教育经历">Education</h3>
+
+        <div class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-2 pl-6 sm:pl-8 space-y-8">
+          <!-- UTokyo -->
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-3.5 h-3.5 rounded-full bg-blue-600 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                <h4 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white" data-en="The University of Tokyo" data-zh="东京大学 (The University of Tokyo)">The University of Tokyo</h4>
+                <span class="text-xs font-medium text-slate-500 dark:text-slate-400" data-en="Apr 2025 – Mar 2027 (Expected)" data-zh="2025年4月 – 2027年3月（预计）">Apr 2025 – Mar 2027 (Expected)</span>
+              </div>
+              <p class="mt-1 text-sm font-medium text-blue-600 dark:text-blue-400"
+                 data-en="M.Eng. Candidate, Dept. of Electrical Engineering and Information Systems (Toprasertpong Lab)"
+                 data-zh="工学硕士在读，电气系工学专攻（Toprasertpong 实验室）">
+                M.Eng. Candidate, Dept. of Electrical Engineering and Information Systems (Toprasertpong Lab)
+              </p>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed"
+                 data-en="Focus: Process optimization, thermal annealing strategy, and electrical reliability characterization of BEOL-compatible ultra-thin (~3.7–4 nm) Hf₀.₅Zr₀.₅O₂ (HZO) ferroelectric memory devices."
+                 data-zh="研究方向：兼容 BEOL 的超薄（~3.7–4 nm）Hf₀.₅Zr₀.₅O₂（HZO）铁电存储器件的工艺优化、热退火策略与电学可靠性表征。">
+                Focus: Process optimization, thermal annealing strategy, and electrical reliability characterization of BEOL-compatible ultra-thin (~3.7–4 nm) Hf₀.₅Zr₀.₅O₂ (HZO) ferroelectric memory devices.
+              </p>
+            </div>
+          </div>
+
+          <!-- Kogakuin -->
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                <h4 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white" data-en="Kogakuin University" data-zh="工学院大学 (Kogakuin University)">Kogakuin University</h4>
+                <span class="text-xs font-medium text-slate-500 dark:text-slate-400" data-en="Oct 2023 – Oct 2024" data-zh="2023年10月 – 2024年10月">Oct 2023 – Oct 2024</span>
+              </div>
+              <p class="mt-1 text-sm font-medium text-slate-700 dark:text-slate-300"
+                 data-en="Research Student, Aikawa Lab"
+                 data-zh="研究生，相川实验室（Aikawa Lab）">
+                Research Student, Aikawa Lab
+              </p>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed"
+                 data-en="Focus: Chemical Vapor Deposition (CVD) growth processes and thin-film characterization for 2D semiconductor material MoS₂."
+                 data-zh="研究方向：二维半导体材料 MoS₂ 的化学气相沉积（CVD）生长工艺与薄膜表征。">
+                Focus: Chemical Vapor Deposition (CVD) growth processes and thin-film characterization for 2D semiconductor material MoS₂.
+              </p>
+            </div>
+          </div>
+
+          <!-- Zhengzhou -->
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                <h4 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white" data-en="Zhengzhou Technology and Business University" data-zh="郑州工商学院">Zhengzhou Technology and Business University</h4>
+                <span class="text-xs font-medium text-slate-500 dark:text-slate-400" data-en="Sep 2016 – Jul 2020" data-zh="2016年9月 – 2020年7月">Sep 2016 – Jul 2020</span>
+              </div>
+              <p class="mt-1 text-sm font-medium text-slate-700 dark:text-slate-300"
+                 data-en="B.Eng. in Electrical Engineering and Automation"
+                 data-zh="工学学士，电气工程及其自动化">
+                B.Eng. in Electrical Engineering and Automation
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Experience Section -->
+    <section id="experience" class="bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/70 dark:border-slate-800/70 py-16 sm:py-20 reveal">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400" data-en="Career &amp; Research" data-zh="科研与工作">Career &amp; Research</p>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-10" data-en="Experience" data-zh="经历">Experience</h2>
+
+        <div class="space-y-6">
+          <!-- Research Experience -->
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 mb-2"
+                      data-en="Research &amp; Process Development" data-zh="科研与工艺开发">Research &amp; Process Development</span>
+                <h3 class="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white"
+                    data-en="TSMC-JDP Joint Development Program &amp; JSPS KAKENHI (Grant No. 23K20951)"
+                    data-zh="TSMC-JDP 联合开发项目 &amp; JSPS KAKENHI (23K20951)">
+                  TSMC-JDP Joint Development Program &amp; JSPS KAKENHI (Grant No. 23K20951)
+                </h3>
+                <p class="text-sm font-medium text-slate-600 dark:text-slate-400 mt-0.5" data-en="Graduate Researcher" data-zh="研究生研究员">Graduate Researcher</p>
+              </div>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400 shrink-0" data-en="Oct 2025 – Mar 2027" data-zh="2025年10月 – 2027年3月">Oct 2025 – Mar 2027</span>
+            </div>
+
+            <ul class="mt-5 space-y-3 text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed list-disc pl-5">
+              <li data-en="Process &amp; Cleanroom Integration: Fabricated BEOL-compatible ultra-thin (~3.7–4 nm) HZO ferroelectric capacitors via ALD, low-thermal-budget (≤400 °C) annealing (RTA/PDA/PMA), wafer cleaning (APM/SPM/HF), lithography, and dry/wet etching under strict contamination-control protocols."
+                  data-zh="工艺与洁净室集成：在严格污染控制规范下，通过 ALD、低热预算（≤400 °C）退火（RTA/PDA/PMA）、晶圆清洗（APM/SPM/HF）、光刻与干法/湿法刻蚀制备兼容 BEOL 的超薄（~3.7–4 nm）HZO 铁电电容器。">
+                <strong>Process &amp; Cleanroom Integration:</strong> Fabricated BEOL-compatible ultra-thin (~3.7–4 nm) HZO ferroelectric capacitors via ALD, low-thermal-budget (≤400 °C) annealing (RTA/PDA/PMA), wafer cleaning (APM/SPM/HF), lithography, and dry/wet etching under strict contamination-control protocols.
+              </li>
+              <li data-en="RCA &amp; Characterization: Investigated wake-up and imprint recovery via field cycling, combining four-point probe, I–V/C–V, AFM, ellipsometry, and XRD to resolve process-device bottlenecks."
+                  data-zh="根本原因分析与表征：通过电场循环研究 wake-up 与 imprint 恢复机制，综合四探针、I–V/C–V、AFM、椭偏仪及 XRD 数据定位工艺与器件瓶颈。">
+                <strong>RCA &amp; Characterization:</strong> Investigated wake-up and imprint recovery via field cycling, combining four-point probe, I–V/C–V, AFM, ellipsometry, and XRD to resolve process-device bottlenecks.
+              </li>
+              <li data-en="Data Automation: Built Python workflows to automate electrical measurement data extraction, processing, and visualization, accelerating DOE iterations and conference reporting."
+                  data-zh="数据自动化：搭建 Python 自动化流程实现电学测试数据提取、处理与可视化，显著加快 DOE 实验迭代与国际会议报告产出。">
+                <strong>Data Automation:</strong> Built Python workflows to automate electrical measurement data extraction, processing, and visualization, accelerating DOE iterations and conference reporting.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Industry Experience -->
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 mb-2"
+                      data-en="Industry Experience" data-zh="行业工作经历">Industry Experience</span>
+                <h3 class="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white"
+                    data-en="Ardentec Corporation" data-zh="欣铨科技 (Ardentec Corporation)">Ardentec Corporation</h3>
+                <p class="text-sm font-medium text-slate-600 dark:text-slate-400 mt-0.5" data-en="IT Operations Engineer" data-zh="IT 运维工程师">IT Operations Engineer</p>
+              </div>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400 shrink-0" data-en="Sep 2020 – Oct 2021" data-zh="2020年9月 – 2021年10月">Sep 2020 – Oct 2021</span>
+            </div>
+
+            <ul class="mt-5 space-y-3 text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed list-disc pl-5">
+              <li data-en="Maintained stable operation of semiconductor wafer testing equipment and automated production line systems for reliable test-data integration."
+                  data-zh="保障半导体晶圆测试设备及自动化产线系统稳定运行，实现测试数据与制造系统的可靠集成。">
+                Maintained stable operation of semiconductor wafer testing equipment and automated production line systems for reliable test-data integration.
+              </li>
+              <li data-en="Managed daily operations and troubleshooting of servers, network switches, and corporate network infrastructure for continuous facility uptime."
+                  data-zh="负责服务器、网络交换机及厂区网络基础设施的日常运维与故障排查，确保工厂持续稳定运行。">
+                Managed daily operations and troubleshooting of servers, network switches, and corporate network infrastructure for continuous facility uptime.
+              </li>
+              <li data-en="Coordinated cross-departmentally with external IT vendors and engineering contractors for equipment installation, network cabling, and on-site support under fab schedules."
+                  data-zh="跨部门协调外部 IT 供应商与工程承包商，按晶圆厂排期推进设备安装、网络布线与现场技术支持。">
+                Coordinated cross-departmentally with external IT vendors and engineering contractors for equipment installation, network cabling, and on-site support under fab schedules.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Selected Publications & Awards -->
+    <section id="publications" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 reveal">
+      <p class="text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400" data-en="Academic Output" data-zh="学术成果">Academic Output</p>
+      <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-10" data-en="Selected Publications &amp; Awards" data-zh="代表性论文与奖项">Selected Publications &amp; Awards</h2>
+
+      <div class="space-y-4">
+        <!-- Paper 1 (Award) -->
+        <article class="rounded-2xl border border-amber-300/80 dark:border-amber-500/40 bg-amber-50/40 dark:bg-amber-950/15 p-6 shadow-sm">
+          <div class="flex flex-wrap items-center gap-2 mb-2.5">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300 border border-amber-300/60 dark:border-amber-500/40"
+                  data-en="★ Best Poster Award (2nd Place)" data-zh="★ 最佳海报奖（第 2 名）">★ Best Poster Award (2nd Place)</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">IEEE NVMTS 2026 · Oct 2026 · Tokyo, Japan</span>
+          </div>
+          <h3 class="text-base font-semibold text-slate-900 dark:text-white leading-snug">
+            &ldquo;Process Optimization for BEOL-Compatible Ultra-Thin (~4 nm) HZO Ferroelectric Memory: Annealing Strategy&rdquo;
+          </h3>
+          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400"><strong class="text-slate-800 dark:text-slate-200">T. Liu</strong> et al.</p>
+        </article>
+
+        <!-- Paper 2 -->
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm hover:border-blue-300 dark:hover:border-blue-700 transition-colors">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">IEEE SNW 2026</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Jun 2026 · Honolulu, HI, USA</span>
+          </div>
+          <h3 class="text-base font-semibold text-slate-900 dark:text-white leading-snug">
+            &ldquo;Frequency-dependent field cycling for imprint recovery in ultra-thin Hf₀.₅Zr₀.₅O₂ ferroelectric capacitors&rdquo;
+          </h3>
+          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400"><strong class="text-slate-800 dark:text-slate-200">T. Liu</strong> et al.</p>
+        </article>
+
+        <!-- Paper 3 -->
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm hover:border-blue-300 dark:hover:border-blue-700 transition-colors">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">87th JSAP Autumn Meeting</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Sep 2026 · Hokkaido, Japan</span>
+          </div>
+          <h3 class="text-base font-semibold text-slate-900 dark:text-white leading-snug">
+            &ldquo;Investigation of relationship between wake-up and imprint recovery in ultra-thin Hf₀.₅Zr₀.₅O₂ ferroelectric capacitors&rdquo;
+          </h3>
+          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400"><strong class="text-slate-800 dark:text-slate-200">T. Liu</strong> et al.</p>
+        </article>
+
+        <!-- Paper 4 -->
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm hover:border-blue-300 dark:hover:border-blue-700 transition-colors">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">2026 MRS Fall Meeting</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Nov–Dec 2026 · Boston, MA, USA</span>
+          </div>
+          <h3 class="text-base font-semibold text-slate-900 dark:text-white leading-snug">
+            &ldquo;Charge-trapping-induced reliability challenges in HfZrO₂-based ferroelectric memory devices&rdquo;
+          </h3>
+          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+            K. Toprasertpong, Z. Liu, K. Ito, <strong class="text-slate-800 dark:text-slate-200">T. Liu</strong>, S.-K. Cho, M. Takenaka, and S. Takagi
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Technical Skills -->
+    <section id="skills" class="bg-slate-100/70 dark:bg-slate-900/40 border-t border-slate-200/70 dark:border-slate-800/70 py-16 sm:py-20 reveal">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400" data-en="Capabilities" data-zh="专业能力">Capabilities</p>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-10" data-en="Technical Skills" data-zh="技术技能">Technical Skills</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Fabrication -->
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white mb-4" data-en="Semiconductor Fabrication" data-zh="半导体制造工艺">Semiconductor Fabrication</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">ALD</span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">CVD</span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">PVD</span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Dry Etch</span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Wet Etch</span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Wafer Cleaning (APM/SPM/HF/Acetone/IPA)</span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Thermal Processing (RTA/Furnace/PDA/PMA)</span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Lithography (Maskless &amp; Mask)</span>
+            </div>
+          </div>
+
+          <!-- Characterization -->
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white mb-4" data-en="Characterization &amp; Metrology" data-zh="表征与量测">Characterization &amp; Metrology</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Parameter Analyzer (I–V &amp; C–V)</span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Four-Point Probe</span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">XRD</span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">AFM</span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Ellipsometer</span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Profilometer</span>
+            </div>
+          </div>
+
+          <!-- Data & Systems -->
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white mb-4" data-en="Data, Scripting &amp; Systems" data-zh="数据、脚本与系统">Data, Scripting &amp; Systems</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Python (Automation &amp; Visualization)</span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">PowerShell</span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Microsoft Office Suite</span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Windows Remote Desktop Administration</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Contact & Footer -->
+    <footer id="contact" class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8 pb-10 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900 dark:text-white" data-en="Contact" data-zh="联系方式">Contact</h2>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400"
+               data-en="Open to semiconductor process/device engineering roles and research collaborations."
+               data-zh="欢迎交流半导体工艺/器件工程岗位及学术科研合作。">
+              Open to semiconductor process/device engineering roles and research collaborations.
+            </p>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="flex items-center gap-3">
+              <a href="mailto:ryuti@mosfet.t.u-tokyo.ac.jp" class="font-medium text-blue-600 dark:text-blue-400 hover:underline">
+                ryuti@mosfet.t.u-tokyo.ac.jp
+              </a>
+              <button type="button" onclick="copyEmail()"
+                class="px-2.5 py-1 rounded-md text-xs font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
+                data-en="Copy" data-zh="复制">Copy</button>
+            </div>
+            <p class="text-slate-600 dark:text-slate-300">+81 80-4144-8886</p>
+            <p class="text-slate-600 dark:text-slate-300" data-en="Adachi-ku, Tokyo, Japan" data-zh="日本东京都足立区">Adachi-ku, Tokyo, Japan</p>
+          </div>
+        </div>
+
+        <p class="mt-8 text-center text-xs text-slate-500 dark:text-slate-400">
+          &copy; 2026 Tingyu Liu.
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+    Email copied to clipboard!
+  </div>
+
+  <script>
+    // --- Theme Toggle ---
+    const themeToggle = document.getElementById('themeToggle');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+    const htmlEl = document.documentElement;
+
+    function updateThemeIcons() {
+      const isDark = htmlEl.classList.contains('dark');
+      sunIcon.classList.toggle('hidden', !isDark);
+      moonIcon.classList.toggle('hidden', isDark);
+    }
+
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      updateThemeIcons();
+    });
+
+    if (localStorage.getItem('theme') === 'dark') {
+      htmlEl.classList.add('dark');
+      updateThemeIcons();
+    }
+
+    // --- Language Toggle (EN / 中文) ---
+    let currentLang = 'en';
+    const langToggle = document.getElementById('langToggle');
+
+    langToggle.addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'zh' : 'en';
+      langToggle.textContent = currentLang === 'en' ? '中文' : 'EN';
+      htmlEl.setAttribute('lang', currentLang === 'en' ? 'en' : 'zh-CN');
+
+      document.querySelectorAll('[data-en][data-zh]').forEach((el) => {
+        el.innerHTML = currentLang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-zh');
+      });
+    });
+
+    // --- Mobile Hamburger Menu ---
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // --- Copy Email to Clipboard + Toast ---
+    function copyEmail() {
+      const email = 'ryuti@mosfet.t.u-tokyo.ac.jp';
+      const textarea = document.createElement('textarea');
+      textarea.value = email;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(currentLang === 'en' ? 'Email copied: ' + email : '已复制邮箱：' + email);
+      } catch (e) {
+        showToast(email);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+      }, 2400);
+    }
+
+    // --- Scroll Reveal Animation ---
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // --- Active Nav Link on Scroll ---
+    const sections = document.querySelectorAll('section[id], footer[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach((section) => {
+        const top = section.offsetTop - 120;
+        if (window.scrollY >= top) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    });
+  </script>
+</body>
+</html>
